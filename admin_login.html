@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login • Parking Identification System</title>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script>
+      // Minimal login handler: accepts any non-empty credentials and redirects to admin dashboard
+      document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('adminLoginForm');
+        const idInput = document.getElementById('adminId');
+        const passInput = document.getElementById('adminPass');
+        form?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const id = idInput.value.trim();
+          const pass = passInput.value;
+          if (!id || !pass) {
+            // Basic validation
+            alert('Please enter both User ID and Password.');
+            return;
+          }
+          // Optionally store a flag in sessionStorage so admin.html could check it later.
+          try { sessionStorage.setItem('adminLoggedIn', 'true'); } catch (err) {}
+          // Redirect to actual admin dashboard
+          window.location.href = 'admin.html';
+        });
+      });
+    </script>
+    <style>
+      /* Center the login card vertically and horizontally */
+      html, body { height: 100%; margin: 0; }
+      .login-wrapper { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; gap: 12px; }
+      .login-card { background: var(--card-bg, #fff); border-radius: 8px; padding: 20px; box-shadow: var(--card-shadow, 0 6px 20px rgba(0,0,0,0.08)); }
+      .login-card h1 { margin: 0 0 12px; font-size: 20px; }
+      .login-row { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+      .login-row label { font-size:13px; color:var(--muted,#666); }
+      .login-row input { padding:10px 12px; border-radius:6px; border:1px solid #ddd; }
+      .login-actions { display:flex; gap:8px; align-items:center; }
+      .login-actions .btn { padding:10px 14px; }
+      .back-link { display:inline-block; margin-bottom:12px; text-decoration:none; color:var(--primary,#5c4ce8); }
+    </style>
+  </head>
+  <body>
+    <main class="login-wrapper">
+      <a class="back-link" href="index.html">← Back to Home</a>
+      <div class="login-card">
+        <h1>Admin Login</h1>
+        <p class="subhead">Enter your admin credentials to continue.</p>
+        <form id="adminLoginForm" autocomplete="off">
+          <div class="login-row">
+            <label for="adminId">User ID</label>
+            <input id="adminId" name="adminId" type="text" placeholder="admin@example.com or admin" required />
+          </div>
+          <div class="login-row">
+            <label for="adminPass">Password</label>
+            <input id="adminPass" name="adminPass" type="password" placeholder="Password" required />
+          </div>
+          <div class="login-actions">
+            <button class="btn" type="submit">Sign in</button>
+            <button class="btn ghost" type="button" onclick="location.href='index.html'">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
